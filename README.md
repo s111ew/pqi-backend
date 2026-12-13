@@ -17,6 +17,7 @@ emailTemplate.html       # HTML template for email content
 index.js                 # Express server entry point
 package-lock.json
 package.json
+test-mail.sh             # Sends a test email to check the server works
 ```
 
 ## Technologies Used
@@ -26,6 +27,8 @@ package.json
 - Nodemailer
 
 ## Setup Instructions
+
+Requires Node.js 20.19 or newer (`node -v` to check).
 
 ### 1. Clone the Repository
 
@@ -60,6 +63,23 @@ node index.js
 
 The server will start on the configured port (default is 3000).
 
+For development, `npm run dev` restarts the server automatically when files change.
+
+## Testing
+
+To check that the server runs and emails are sent:
+
+1. Start the server: `npm run dev`
+2. In a second terminal, in the project folder, run:
+
+   ```bash
+   bash test-mail.sh your@email.com
+   ```
+
+The script sends a quiz result with 20 sample answers to the given address. The output should end with `{"message":"Email sent successfully"}`, and the email should arrive with its formatting and colours intact.
+
+If you see `Connection refused`, the server is not running. If you get `Failed to send email`, check the SMTP settings in `.env` and the server's terminal for the error.
+
 ## Customising Email
 
 The markup for the email body sent to users lives in `emailTemplate.html`. This can easily be customised as standard HTML.
@@ -74,7 +94,7 @@ These can be configured within `emailService.js` with the matching variable name
 
 ## API Endpoints
 
-### POST /send-email
+### POST /send-results
 
 Sends an email using the provided data.
 
@@ -92,7 +112,6 @@ Sends an email using the provided data.
 
 ```json
 {
-  "success": true,
   "message": "Email sent successfully"
 }
 ```
